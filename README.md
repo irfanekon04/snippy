@@ -2,16 +2,9 @@
 
 A lightweight, self-hosted pastebin service with syntax highlighting, TTL expiration, and burn-after-read functionality. Built with Go, PostgreSQL, Redis, and htmx.
 
-## Features
+## Motivation
 
-- **Syntax Highlighting** - 100+ languages via Chroma (Monokai theme)
-- **TTL Expiration** - Auto-delete pastes after configurable time
-- **Burn After Read** - Self-destructing pastes for sensitive data
-- **Rate Limiting** - Token bucket (10 req/s per IP)
-- **Redis Caching** - Sub-millisecond paste retrieval
-- **Web UI** - Clean htmx-powered interface
-- **REST API** - JSON endpoints for programmatic access
-- **Raw/HTML/JSON Views** - Multiple output formats
+I built Snippy to learn how to build a production-ready Go service with clean architecture. Most pastebin services are either too complex or lack features like burn-after-read and syntax highlighting. Snippy fills that gap with a minimal, self-hostable solution that's easy to deploy and extend.
 
 ## Quick Start
 
@@ -27,7 +20,13 @@ go run ./cmd/snippy
 
 Open http://localhost:8080
 
-## API Usage
+## Usage
+
+### Web Interface
+
+Visit http://localhost:8080 to create pastes with a clean, responsive UI powered by htmx.
+
+### REST API
 
 ```bash
 # Create paste
@@ -47,6 +46,45 @@ curl http://localhost:8080/api/pastes/{id}
 # Delete
 curl -X DELETE http://localhost:8080/api/pastes/{id}
 ```
+
+### Burn After Read
+
+Add `"burn_after_read": true` to the create request. The paste will be deleted after the first view.
+
+### TTL Expiration
+
+Set `"ttl_seconds"` to auto-expire the paste (e.g., 3600 for 1 hour, 86400 for 1 day). Set to 0 for no expiration.
+
+## Contributing
+
+### Clone the repo
+
+```bash
+git clone https://github.com/irfanekon04/snippy
+cd snippy
+```
+
+### Start dependencies
+
+```bash
+docker compose up -d
+```
+
+### Build the binary
+
+```bash
+make build
+```
+
+### Run the test suite
+
+```bash
+make test
+```
+
+### Submit a pull request
+
+If you'd like to contribute, please fork the repository and open a pull request to the `main` branch.
 
 ## Configuration
 
